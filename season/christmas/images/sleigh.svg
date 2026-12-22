@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-label="トナカイとサンタクロースのそり">
+  <g transform="translate(420 0) scale(-1 1)">
+  <g fill="none" stroke="#f3c875" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+    <path d="M67 52 52 33M52 40 37 33M52 40 62 24M124 52l-15-20m15 8 15-8m-15 8-10-16"/>
+  </g>
+  <g fill="#a96a43" stroke="#643d31" stroke-width="3">
+    <ellipse cx="72" cy="71" rx="25" ry="15"/><path d="m51 67-7-13 22 5 4 14z"/><path d="m59 82-4 23m21-22 7 22m-27-3-10 4m34-3 7 4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="128" cy="71" rx="25" ry="15"/><path d="m107 67-7-13 22 5 4 14z"/><path d="m115 82-4 23m21-22 7 22m-27-3-10 4m34-3 7 4" fill="none" stroke-linecap="round"/>
+  </g>
+  <circle cx="47" cy="57" r="3" fill="#fff"/><circle cx="103" cy="57" r="3" fill="#fff"/>
+  <path d="M57 103q35 17 77 0l-7 14q-34 12-65 0z" fill="none" stroke="#d9b46a" stroke-linecap="round" stroke-width="3"/>
+  <path d="M172 61q8-13 21-11l12 6 28 1 10-9 12 2 7 12-10 7h-69z" fill="#b93438" stroke="#6c292b" stroke-width="3"/>
+  <path d="m202 55 7-24 11 4-5 20m-21-12 22-5" fill="#f1f0e8" stroke="#6c292b" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="214" cy="26" r="10" fill="#f2c4a0"/><path d="M203 22q10-16 22 1l-4-1-4 5-6-4z" fill="#f2f0e8"/>
+  <path d="M239 67h110q18 0 21 15t-11 18h-99l-14-13z" fill="#b93438" stroke="#6c292b" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M246 67q24-22 49 0m-49 0q24 22 49 0m0 0q24-22 49 0m-49 0q24 22 49 0" fill="none" stroke="#e9be61" stroke-width="4"/>
+  <path d="M264 103q56 18 106 0" fill="none" stroke="#e9be61" stroke-linecap="round" stroke-width="5"/>
+  </g>
+</svg>

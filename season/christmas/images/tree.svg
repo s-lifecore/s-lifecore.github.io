@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="飾りつけたクリスマスツリー">
+  <path fill="#d4a34a" d="m120 8 12 25 28 4-20 19 5 28-25-13-25 13 5-28-20-19 28-4z"/>
+  <path fill="#287a50" d="M120 35 57 111h35l-53 62h47l-61 70h190l-61-70h47l-53-62h35z"/>
+  <path fill="#9b6037" d="M105 237h30v53h-30z"/>
+  <g fill="#f2c85b"><circle cx="119" cy="88" r="7"/><circle cx="79" cy="143" r="7"/><circle cx="158" cy="151" r="7"/><circle cx="105" cy="199" r="7"/><circle cx="166" cy="211" r="7"/></g>
+  <g fill="#d75c50"><circle cx="144" cy="112" r="7"/><circle cx="119" cy="166" r="7"/><circle cx="77" cy="214" r="7"/></g>
+</svg>

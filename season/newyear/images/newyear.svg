@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" role="img" aria-label="初日の出と富士山、松飾り">
+  <circle cx="230" cy="105" r="73" fill="#e8a34c"/>
+  <path d="M0 201 172 73l58 54 55-42 175 116v59H0z" fill="#ba5a4a"/>
+  <path d="m134 102 38-29 23 22-18-5-8 10-11-8z" fill="#fff8e8"/>
+  <path d="M0 210q120-19 230 0t230 0v50H0z" fill="#e8c88b"/>
+  <g fill="#386b4d">
+    <path d="M63 186q7-45 31-60 25 15 31 60z"/><path d="M70 168q-31-13-35-35 23-1 45 14m29 20q31-13 35-35-23-1-45 14"/>
+    <path d="M72 207q7-45 31-60 25 15 31 60z"/><path d="M79 189q-31-13-35-35 23-1 45 14m29 20q31-13 35-35-23-1-45 14"/>
+  </g>
+  <path d="M95 185v45m0-23-18 9m18 1 18 9" fill="none" stroke="#8f5238" stroke-width="6"/>
+  <path d="M71 228h49" stroke="#a93434" stroke-width="9"/>
+  <circle cx="95" cy="178" r="7" fill="#d54a45"/><circle cx="95" cy="199" r="7" fill="#f1c65d"/>
+</svg>

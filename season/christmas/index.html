@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b2a">
+  <title>メリークリスマス</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; display: grid; place-items: center; overflow: hidden;
+      color: #fff; text-align: center;
+      background: #123b2a;
+    }
+    .snow { position: fixed; inset: -12vh 0 0; pointer-events: none; }
+    .flake {
+      position: absolute; top: -1rem; left: var(--x); width: var(--size); aspect-ratio: 1;
+      border-radius: 50%; background: #fff; opacity: var(--opacity);
+      animation: snowfall var(--duration) linear var(--delay) infinite;
+    }
+    main { position: relative; z-index: 1; padding: 2rem; animation: arrive 1s both; }
+    .tree {
+      font-size: clamp(5rem, 24vw, 10rem); line-height: 1.15;
+      animation: tree-sway 4s ease-in-out infinite;
+    }
+    .tree img { display: block; width: clamp(8rem, 28vw, 15rem); height: auto; margin: 0 auto; }
+    h1 { margin: .5rem 0; font-size: clamp(2rem, 8vw, 4rem); }
+    p { color: #d7f3df; }
+    .sound-panel {
+      position: fixed; z-index: 5; top: 1rem; right: 1rem; display: flex; gap: .5rem;
+      flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 2rem);
+    }
+    .sound-button, .note, .sleigh {
+      border: 1px solid #ffffff55; color: #fff; cursor: pointer;
+      background: #20543a;
+    }
+    .sound-button { padding: .65rem .9rem; border-radius: 999px; font: inherit; }
+    .sound-button:hover, .sound-button:focus-visible { background: #f8d66d; color: #123b2a; }
+    .sleigh {
+      position: fixed; z-index: 4; top: 22%; left: 0; border: 0; padding: .25rem;
+      background: transparent; white-space: nowrap; pointer-events: auto; touch-action: manipulation;
+      animation: fly-by 16s linear 1s infinite;
+    }
+    .sleigh img { display: block; width: clamp(12rem, 40vw, 26rem); height: auto; }
+    .sleigh:hover, .sleigh:focus-visible { opacity: .82; }
+    .notes { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+    .note, .floating-bell {
+      position: absolute; left: var(--x); bottom: -3rem; pointer-events: auto; padding: .3rem;
+      border: 0; border-radius: 50%; background: transparent; font-size: var(--size);
+      animation: note-drift var(--duration) linear var(--delay) infinite;
+      filter: drop-shadow(0 2px 5px #fff8);
+    }
+    .floating-bell img { display: block; width: 1.8rem; height: 1.8rem; }
+    .note:hover, .note:focus-visible, .floating-bell:hover, .floating-bell:focus-visible { transform: scale(1.3); }
+    .gift {
+      position: fixed; z-index: 3; top: -3rem; left: var(--x); pointer-events: none;
+      width: var(--size); height: var(--size); animation: present-fall var(--duration) cubic-bezier(.2,.65,.45,1) forwards;
+    }
+    .credits {
+      position: fixed; z-index: 5; bottom: .5rem; left: 50%; transform: translateX(-50%);
+      width: max-content; max-width: calc(100vw - 1rem); color: #d7f3df;
+      font-size: .72rem; text-align: center; text-shadow: 0 1px 4px #000;
+    }
+    .credits a { color: #fff1a8; text-underline-offset: 2px; }
+    @keyframes fly-by {
+      from { transform: translateX(-120%); }
+      to { transform: translateX(calc(100vw + 120%)); }
+    }
+    @keyframes note-drift { 0% { transform: translate3d(0, 0, 0) rotate(-12deg); opacity: 0; } 12% { opacity: .85; } 85% { opacity: .8; } 100% { transform: translate3d(35px, -115vh, 0) rotate(25deg); opacity: 0; } }
+    @keyframes present-fall { 0% { transform: translateY(-5vh) rotate(0); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(110vh) rotate(420deg); opacity: 0; } }
+    @keyframes snowfall {
+      0% { transform: translate3d(0, -5vh, 0); }
+      100% { transform: translate3d(var(--drift), 115vh, 0); }
+    }
+    @keyframes tree-sway { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-8px); } }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .sleigh { left: 50%; animation: none; transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true">
+    <i class="flake" style="--x:5%;--size:4px;--opacity:.7;--duration:9s;--delay:-2s;--drift:28px"></i>
+    <i class="flake" style="--x:14%;--size:7px;--opacity:.8;--duration:13s;--delay:-8s;--drift:-35px"></i>
+    <i class="flake" style="--x:23%;--size:3px;--opacity:.6;--duration:11s;--delay:-5s;--drift:18px"></i>
+    <i class="flake" style="--x:34%;--size:6px;--opacity:.9;--duration:15s;--delay:-11s;--drift:-25px"></i>
+    <i class="flake" style="--x:45%;--size:4px;--opacity:.7;--duration:10s;--delay:-4s;--drift:32px"></i>
+    <i class="flake" style="--x:57%;--size:7px;--opacity:.8;--duration:14s;--delay:-9s;--drift:-18px"></i>
+    <i class="flake" style="--x:68%;--size:3px;--opacity:.6;--duration:12s;--delay:-6s;--drift:26px"></i>
+    <i class="flake" style="--x:78%;--size:5px;--opacity:.9;--duration:16s;--delay:-13s;--drift:-30px"></i>
+    <i class="flake" style="--x:89%;--size:4px;--opacity:.7;--duration:10s;--delay:-3s;--drift:20px"></i>
+    <i class="flake" style="--x:97%;--size:6px;--opacity:.8;--duration:13s;--delay:-7s;--drift:-22px"></i>
+  </div>
+  <div class="sound-panel" aria-label="クリスマスの音">
+    <button class="sound-button" id="bellButton" type="button">🔔 ベル</button>
+    <button class="sound-button" id="jingleButton" type="button" aria-pressed="false">🎵 ジングルベル</button>
+    <button class="sound-button" id="silentNightButton" type="button" aria-pressed="false">🌙 きよしこの夜</button>
+  </div>
+  <audio id="jingleTrack" src="./audio/jingle-bells.mp3" preload="none"></audio>
+  <audio id="silentNightTrack" src="./audio/kiyoshikonoyoru.mp3" preload="none"></audio>
+  <button class="sleigh" id="sleigh" type="button" aria-label="サンタとトナカイ。押すとプレゼントが降ります"><img src="./images/sleigh.svg" alt=""></button>
+  <div class="notes" id="notes" aria-label="流れる音符。押すとベルが鳴ります">
+    <button class="note" type="button" aria-label="ベルを鳴らす" style="--x:8%;--size:1.5rem;--duration:14s;--delay:-4s">♪</button>
+    <button class="note" type="button" aria-label="ベルを鳴らす" style="--x:27%;--size:1.2rem;--duration:17s;--delay:-12s">♫</button>
+    <button class="note" type="button" aria-label="ベルを鳴らす" style="--x:49%;--size:1.6rem;--duration:15s;--delay:-7s">♪</button>
+    <button class="note" type="button" aria-label="ベルを鳴らす" style="--x:72%;--size:1.3rem;--duration:18s;--delay:-14s">♫</button>
+    <button class="note" type="button" aria-label="ベルを鳴らす" style="--x:91%;--size:1.5rem;--duration:13s;--delay:-3s">♪</button>
+    <button class="floating-bell note" type="button" aria-label="ベルを鳴らす" style="--x:17%;--size:1.8rem;--duration:16s;--delay:-9s"><img src="./images/bell.svg" alt=""></button>
+    <button class="floating-bell note" type="button" aria-label="ベルを鳴らす" style="--x:63%;--size:1.8rem;--duration:19s;--delay:-15s"><img src="./images/bell.svg" alt=""></button>
+  </div>
+  <main>
+    <div class="tree"><img src="./images/tree.svg" alt="飾りつけたクリスマスツリー"></div>
+    <h1>メリークリスマス！</h1>
+    <p>素敵なクリスマスをお過ごしください。</p>
+  </main>
+  <footer class="credits">
+    音源出典：<a href="https://www.pian-room.com/mp3/christ/mp3silentnight.html" target="_blank" rel="noopener noreferrer">きよしこの夜（ピアノの本棚）</a>
+    ／ <a href="https://pixabay.com/ja/music/search/%E3%82%B8%E3%83%B3%E3%82%B0%E3%83%AB%E3%83%99%E3%83%AB/" target="_blank" rel="noopener noreferrer">ジングルベル（Pixabay）</a>
+  </footer>
+  <script>
+    (() => {
+      let audio;
+      const bell = (frequency, start = 0, length = 0.85) => {
+        audio ||= new (window.AudioContext || window.webkitAudioContext)();
+        audio.resume();
+        const now = audio.currentTime + start;
+        [1, 2.01, 3.9].forEach((partial, index) => {
+          const oscillator = audio.createOscillator();
+          const gain = audio.createGain();
+          oscillator.type = "sine";
+          oscillator.frequency.value = frequency * partial;
+          gain.gain.setValueAtTime(index === 0 ? 0.12 : 0.035 / index, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + length);
+          oscillator.connect(gain).connect(audio.destination);
+          oscillator.start(now);
+          oscillator.stop(now + length);
+        });
+      };
+      document.getElementById("bellButton").addEventListener("click", () => bell(1046));
+      const tracks = [
+        [document.getElementById("jingleButton"), document.getElementById("jingleTrack")],
+        [document.getElementById("silentNightButton"), document.getElementById("silentNightTrack")]
+      ];
+      tracks.forEach(([button, track]) => {
+        button.addEventListener("click", () => {
+          if (!track.paused) {
+            track.pause();
+            button.setAttribute("aria-pressed", "false");
+            return;
+          }
+          tracks.forEach(([otherButton, otherTrack]) => {
+            otherTrack.pause();
+            otherTrack.currentTime = 0;
+            otherButton.setAttribute("aria-pressed", "false");
+          });
+          track.play();
+          button.setAttribute("aria-pressed", "true");
+        });
+        track.addEventListener("ended", () => button.setAttribute("aria-pressed", "false"));
+      });
+      document.querySelectorAll(".note").forEach((note) => note.addEventListener("click", () => bell(880)));
+      document.getElementById("sleigh").addEventListener("click", (event) => {
+        const x = event.clientX || window.innerWidth / 2;
+        for (let index = 0; index < 14; index += 1) {
+          const present = document.createElement("img");
+          present.className = "gift";
+          present.src = "./images/present.svg";
+          present.alt = "";
+          present.setAttribute("aria-hidden", "true");
+          present.draggable = false;
+          present.style.setProperty("--x", `${Math.max(2, Math.min(94, x / window.innerWidth * 100 + (Math.random() - .5) * 50))}%`);
+          present.style.setProperty("--size", `${1.2 + Math.random() * 1.2}rem`);
+          present.style.setProperty("--duration", `${2.5 + Math.random() * 2.5}s`);
+          document.body.append(present);
+          present.addEventListener("animationend", () => present.remove(), { once: true });
+        }
+        try {
+          bell(1318, 0, .5);
+          bell(1568, .12, .7);
+        } catch (error) {
+          // 音声APIが使えない環境でもプレゼント演出は動かす。
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
