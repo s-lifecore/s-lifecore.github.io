@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff4dc">
+  <title>季節のページ | Takumi Sudo</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #24352b; background: #fff4dc; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; }
+    main { width: min(100% - 2rem, 58rem); margin: 0 auto; padding: clamp(2rem, 7vw, 5rem) 0; }
+    h1 { margin: 0; color: #a32020; font-size: clamp(2.2rem, 7vw, 4rem); }
+    .intro { margin: .75rem 0 2rem; line-height: 1.8; }
+    .pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+    .page-card { display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; background: #fffaf0; border: 2px solid #e4d4b8; }
+    .page-card img { align-self: center; width: min(100%, 13rem); height: 10rem; object-fit: contain; }
+    .page-card h2 { margin: 1rem 0 .4rem; color: #a32020; font-size: 1.5rem; }
+    .page-card p { flex: 1; margin: 0; line-height: 1.7; }
+    .page-card a { margin-top: 1.25rem; padding: .7rem 1rem; color: white; background: #a32020; text-decoration: none; font-weight: 700; }
+    .page-card a:focus-visible { outline: 3px solid #24352b; outline-offset: 4px; }
+    footer { margin-top: 2rem; color: #526458; font-size: .9rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      .page-card a { transition: background-color .18s ease; }
+      .page-card a:hover { background: #762323; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>季節のページ</h1>
+    <p class="intro">季節に合わせて作ったページを紹介します。カードからいつでも直接開けます。</p>
+    <section class="pages" aria-label="季節ごとのページ">
+      <article class="page-card">
+        <img src="./christmas/images/tree.svg" alt="飾りつけたクリスマスツリー">
+        <h2>クリスマス</h2>
+        <p>雪や流れる音符、ベル、空を飛ぶサンタとトナカイの演出を楽しめます。ジングルベルときよしこの夜も再生できます。</p>
+        <a href="./christmas/">クリスマスページを開く</a>
+      </article>
+      <article class="page-card">
+        <img src="./newyear/images/newyear.svg" alt="初日の出と富士山、松飾り">
+        <h2>お正月</h2>
+        <p>初日の出と富士山、松飾りを描いた、新年のあいさつページです。</p>
+        <a href="./newyear/">お正月ページを開く</a>
+      </article>
+    </section>
+    <footer>© Takumi Sudo</footer>
+  </main>
+</body>
+</html>

@@ -38,7 +38,7 @@
     .sound-button { padding: .65rem .9rem; border-radius: 999px; font: inherit; }
     .sound-button:hover, .sound-button:focus-visible { background: #f8d66d; color: #123b2a; }
     .sleigh {
-      position: fixed; z-index: 4; top: 22%; left: 0; border: 0; padding: .25rem;
+      position: fixed; z-index: 6; top: 22%; left: 0; border: 0; padding: .25rem;
       background: transparent; white-space: nowrap; pointer-events: auto; touch-action: manipulation;
       animation: fly-by 16s linear 1s infinite;
     }
@@ -162,7 +162,8 @@
         track.addEventListener("ended", () => button.setAttribute("aria-pressed", "false"));
       });
       document.querySelectorAll(".note").forEach((note) => note.addEventListener("click", () => bell(880)));
-      document.getElementById("sleigh").addEventListener("click", (event) => {
+      const sleigh = document.getElementById("sleigh");
+      const dropPresents = (event) => {
         const x = event.clientX || window.innerWidth / 2;
         for (let index = 0; index < 14; index += 1) {
           const present = document.createElement("img");
@@ -183,6 +184,15 @@
         } catch (error) {
           // 音声APIが使えない環境でもプレゼント演出は動かす。
         }
+      };
+      sleigh.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+        event.preventDefault();
+        dropPresents(event);
+      });
+      sleigh.addEventListener("click", (event) => {
+        // Enter / Space など、ポインター以外の操作でも反応する。
+        if (event.detail === 0) dropPresents(event);
       });
     })();
   </script>
